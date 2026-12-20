@@ -9,12 +9,17 @@ Written in **Kotlin** with **Jetpack Compose**, **Room (SQLite)** and **Navigati
 - Data is saved in a local Room/SQLite database, so it is still there after closing the app
 - Input validation: empty title, empty / non-numeric / zero / too-large amount show error messages
 - Delete asks for confirmation first
-- **Bonus:** search by title, filter by category, automatic dark mode
+- Double-tap protection: Save button is disabled after the first tap, so no duplicate expenses
+- "Delete all expenses" (with confirmation) from the top-bar menu
+- **Bonus:** search by title, filter by category
+- **Bonus:** dark mode toggle (top-bar menu) – choice is saved with SharedPreferences
+- **Bonus (API):** Summary screen fetches live exchange rates with **Retrofit** and shows the total in USD, EUR, GBP, AED and SAR (loading state, error message and Retry button)
+- Unit tests for the input validation rules (`ValidatorTest`)
 
 ## Screens
 1. **Home** – list, search, category filter chips, total, edit/delete
 2. **Add / Edit** – form with validation, category dropdown, date picker
-3. **Summary** – total spending and per-category breakdown
+3. **Summary** – total spending, per-category breakdown and currency conversion (API)
 
 ## Screenshots
 | Home | Add / Edit | Summary |
@@ -37,13 +42,16 @@ app/src/main/java/com/student/expensetracker/
 ├── data/
 │   ├── Expense.kt           # table definition (Entity) + category list
 │   ├── ExpenseDao.kt        # insert / update / delete / query
-│   └── AppDatabase.kt       # Room database
+│   ├── AppDatabase.kt       # Room database
+│   └── ExchangeApi.kt       # Retrofit API for exchange rates
 └── ui/
     ├── ExpenseViewModel.kt  # state, search/filter logic
     ├── HomeScreen.kt
-    ├── AddEditScreen.kt     # form + validation
+    ├── AddEditScreen.kt     # form
+    ├── Validator.kt         # validation rules (unit tested)
     ├── SummaryScreen.kt
     └── Theme.kt             # light / dark theme
+app/src/test/.../ValidatorTest.kt   # unit tests
 ```
 
 ## Author
